@@ -1,0 +1,3 @@
+module.exports=[19782,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(13964);a.n(d("[project]/OneDrive/Documents/software-project work-/final login page/cyber-astronaut-login-main/node_modules/next/dist/client/components/builtin/global-error.js <module evaluation>"))},75825,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(13964);a.n(d("[project]/OneDrive/Documents/software-project work-/final login page/cyber-astronaut-login-main/node_modules/next/dist/client/components/builtin/global-error.js"))},31172,a=>{"use strict";a.i(19782);var b=a.i(75825);a.n(b)}];
+
+//# sourceMappingURL=618a6_next_dist_client_components_builtin_global-error_feeeae39.js.map

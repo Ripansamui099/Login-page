@@ -1,0 +1,307 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Futuristic Cyber Login Design System */
+
+@layer base {
+  :root {
+    /* Core backgrounds - deep navy/indigo */
+    --background: 235 45% 8%;
+    --foreground: 220 20% 95%;
+
+    /* Card surfaces - glassmorphism */
+    --card: 235 40% 12%;
+    --card-foreground: 220 20% 95%;
+
+    /* Popover */
+    --popover: 235 40% 10%;
+    --popover-foreground: 220 20% 95%;
+
+    /* Primary - Cyan/Teal glow */
+    --primary: 200 100% 60%;
+    --primary-foreground: 235 45% 8%;
+
+    /* Secondary - Soft purple */
+    --secondary: 260 60% 50%;
+    --secondary-foreground: 220 20% 95%;
+
+    /* Accent - Magenta/Pink */
+    --accent: 290 80% 60%;
+    --accent-foreground: 220 20% 95%;
+
+    /* Muted - Dim surfaces */
+    --muted: 235 30% 18%;
+    --muted-foreground: 220 15% 65%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Borders - subtle glow */
+    --border: 240 20% 30%;
+    --input: 240 20% 25%;
+    --ring: 200 100% 60%;
+
+    --radius: 1rem;
+
+    /* Custom cyber colors */
+    --cyber-navy: 235 45% 8%;
+    --cyber-indigo: 250 50% 15%;
+    --cyber-purple: 270 60% 40%;
+    --cyber-magenta: 290 80% 55%;
+    --cyber-cyan: 190 100% 50%;
+    --cyber-blue: 220 90% 55%;
+
+    /* Glassmorphism */
+    --glass-bg: 235 40% 15%;
+    --glass-border: 240 30% 40%;
+    --glass-glow: 200 100% 60%;
+
+    /* Sidebar */
+    --sidebar-background: 235 45% 10%;
+    --sidebar-foreground: 220 20% 90%;
+    --sidebar-primary: 200 100% 60%;
+    --sidebar-primary-foreground: 235 45% 8%;
+    --sidebar-accent: 260 60% 50%;
+    --sidebar-accent-foreground: 220 20% 95%;
+    --sidebar-border: 240 20% 25%;
+    --sidebar-ring: 200 100% 60%;
+  }
+
+  .dark {
+    --background: 235 45% 6%;
+    --foreground: 220 20% 95%;
+    --card: 235 40% 10%;
+    --card-foreground: 220 20% 95%;
+    --popover: 235 40% 8%;
+    --popover-foreground: 220 20% 95%;
+    --primary: 200 100% 60%;
+    --primary-foreground: 235 45% 8%;
+    --secondary: 260 60% 50%;
+    --secondary-foreground: 220 20% 95%;
+    --muted: 235 30% 15%;
+    --muted-foreground: 220 15% 60%;
+    --accent: 290 80% 60%;
+    --accent-foreground: 220 20% 95%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 240 20% 25%;
+    --input: 240 20% 20%;
+    --ring: 200 100% 60%;
+    --sidebar-background: 235 45% 8%;
+    --sidebar-foreground: 220 20% 90%;
+    --sidebar-primary: 200 100% 60%;
+    --sidebar-primary-foreground: 235 45% 8%;
+    --sidebar-accent: 260 60% 50%;
+    --sidebar-accent-foreground: 220 20% 95%;
+    --sidebar-border: 240 20% 20%;
+    --sidebar-ring: 200 100% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply relative;
+    background: linear-gradient(135deg,
+        hsl(var(--glass-bg) / 0.6) 0%,
+        hsl(var(--glass-bg) / 0.3) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border) / 0.3);
+    box-shadow:
+      0 0 40px hsl(var(--cyber-purple) / 0.15),
+      inset 0 0 60px hsl(var(--cyber-purple) / 0.05);
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg,
+        hsl(var(--glass-border) / 0.5) 0%,
+        hsl(var(--cyber-purple) / 0.3) 50%,
+        hsl(var(--glass-border) / 0.2) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Cyber Input */
+  .cyber-input {
+    @apply w-full px-4 py-3 rounded-lg transition-all duration-300;
+    background: hsl(var(--muted) / 0.5);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .cyber-input:focus {
+    @apply outline-none;
+    border-color: hsl(var(--ring) / 0.6);
+    box-shadow: 0 0 20px hsl(var(--ring) / 0.2);
+  }
+
+  .cyber-input::placeholder {
+    @apply text-muted-foreground;
+  }
+
+  /* Hide default browser password reveal button (Edge/IE) */
+  .input-fixes::-ms-reveal,
+  .input-fixes::-ms-clear {
+    display: none;
+  }
+
+  /* Fix Browser Autofill Background */
+  .input-fixes:-webkit-autofill,
+  .input-fixes:-webkit-autofill:hover,
+  .input-fixes:-webkit-autofill:focus,
+  .input-fixes:-webkit-autofill:active {
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: white !important;
+    transition: background-color 5000s ease-in-out 0s;
+    box-shadow: inset 0 0 20px 20px transparent !important;
+  }
+
+
+  /* Cyber Button Primary */
+  .cyber-btn-primary {
+    @apply w-full py-3 px-6 rounded-lg font-semibold transition-all duration-300;
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+
+  .cyber-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px hsl(var(--foreground) / 0.3);
+  }
+
+  /* Cyber Button Secondary */
+  .cyber-btn-secondary {
+    @apply w-full py-3 px-6 rounded-lg font-medium transition-all duration-300;
+    background: transparent;
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--foreground));
+  }
+
+  .cyber-btn-secondary:hover {
+    border-color: hsl(var(--ring) / 0.5);
+    box-shadow: 0 0 20px hsl(var(--ring) / 0.15);
+  }
+
+  /* Gradient Orbs Background */
+  .gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+  }
+
+  .gradient-orb-1 {
+    @apply gradient-orb;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, hsl(var(--cyber-blue)) 0%, transparent 70%);
+    top: -100px;
+    left: -100px;
+  }
+
+  .gradient-orb-2 {
+    @apply gradient-orb;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, hsl(var(--cyber-magenta)) 0%, transparent 70%);
+    bottom: -150px;
+    right: -100px;
+  }
+
+  .gradient-orb-3 {
+    @apply gradient-orb;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, hsl(var(--cyber-purple)) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .gradient-orb-4 {
+    @apply gradient-orb;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, hsl(var(--cyber-cyan) / 0.5) 0%, transparent 70%);
+    bottom: 20%;
+    left: 30%;
+  }
+
+  /* Astronaut container glow */
+  .astronaut-container {
+    @apply relative rounded-3xl;
+    border: 1px solid hsl(var(--border) / 0.3);
+    background: hsl(var(--background) / 0.3);
+    backdrop-filter: blur(10px);
+  }
+
+  .astronaut-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(180deg,
+        hsl(var(--glass-border) / 0.4) 0%,
+        hsl(var(--glass-border) / 0.1) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+
+  /* Text gradient */
+  .text-gradient-cyber {
+    background: linear-gradient(135deg, hsl(var(--cyber-cyan)), hsl(var(--cyber-magenta)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glow effects */
+  .glow-cyan {
+    box-shadow: 0 0 30px hsl(var(--cyber-cyan) / 0.4);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 30px hsl(var(--cyber-purple) / 0.4);
+  }
+
+  /* HIDE NEXT.JS DEV TOOLS (User Request) */
+  nextjs-portal,
+  [data-nextjs-toast],
+  [data-nextjs-dialog-overlay],
+  .nextjs-toast-errors-parent,
+  #next-dev-toolbar {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}

@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,15637,t=>{t.v("/_next/static/media/astronaut.a3b1a8ed.png")}]);
