@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Eye, EyeOff, Check } from "lucide-react";
@@ -89,21 +91,17 @@ const LoginCard = () => {
         </div>
 
         {/* Sign In Button */}
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
+        <button
           type="submit"
-          className="w-full bg-black text-white hover:bg-black/80 rounded-xl py-3.5 font-semibold transition-all shadow-lg mt-2"
+          className="w-full bg-black text-white hover:bg-black/80 rounded-xl py-3.5 font-semibold transition-all shadow-lg mt-2 transform hover:scale-[1.02] active:scale-[0.98]"
         >
           Sign in
-        </motion.button>
+        </button>
 
         {/* Google Button */}
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
+        <button
           type="button"
-          className="w-full bg-transparent border border-white/20 text-white hover:bg-white/5 rounded-xl py-3.5 font-medium transition-all flex items-center justify-center gap-3"
+          className="w-full bg-transparent border border-white/20 text-white hover:bg-white/5 rounded-xl py-3.5 font-medium transition-all flex items-center justify-center gap-3 transform hover:scale-[1.02] active:scale-[0.98]"
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24">
             <path
@@ -124,7 +122,7 @@ const LoginCard = () => {
             />
           </svg>
           Continue with Google
-        </motion.button>
+        </button>
       </form>
 
       {/* Footer */}

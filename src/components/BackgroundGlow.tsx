@@ -1,9 +1,11 @@
+import bgImage from "@/assets/background.png";
+
 const BackgroundGlow = () => {
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none">
       {/* Background Image */}
       <img
-        src="/background.png"
+        src={bgImage.src}
         alt=""
         className="absolute inset-0 w-full h-full object-cover"
       />

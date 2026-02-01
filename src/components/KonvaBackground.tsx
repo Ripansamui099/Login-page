@@ -1,16 +1,22 @@
+"use client";
+
 import { Stage, Layer, Image as KonvaImage } from "react-konva";
 import { useEffect, useState } from "react";
 import useImage from "use-image";
+import cyberBg from "@/assets/background.png";
 
 const KonvaBackground = () => {
-  const [dimensions, setDimensions] = useState({
-    width: typeof window !== "undefined" ? window.innerWidth : 1200,
-    height: typeof window !== "undefined" ? window.innerHeight : 800,
-  });
-
-  const [image] = useImage("/cyber-bg.png");
+  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
+  const [image] = useImage(cyberBg.src);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
+    setDimensions({
+      width: window.innerWidth,
+      height: window.innerHeight,
+    });
+
     const handleResize = () => {
       setDimensions({
         width: window.innerWidth,
@@ -21,6 +27,8 @@ const KonvaBackground = () => {
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
+
+  if (!mounted) return null;
 
   return (
     <div className="fixed inset-0 z-0 bg-background pointer-events-none">
